@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Gedankenmechanic: songwriting and electronic music. Nothing rehearsed. Everything recorded.">
-<meta property="og:title" content="Gedankenmechanic">
-<meta property="og:description" content="Nothing rehearsed. Everything recorded.">
+<meta name="description" content="Gedankenmechanic: songwriting and electronic music. not a Track. a Trip">
+<meta property="og:title" content="Gedankenmechanic - not a Track. a Trip">
+<meta property="og:description" content="not a Track. a Trip">
 <meta property="og:image" content="https://gedankenmechanic.com/img/logo.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Gedankenmechanic</title>
+<title>Gedankenmechanic - not a Track. a Trip</title>
 <link rel="preload" as="image" href="img/logo5.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +150,7 @@ h2 { font: 700 clamp(1.9rem, 5vw, 3.2rem)/1.05 var(--f-display); letter-spacing:
 .spec dd { margin: 0; font: 500 0.95rem/1.35 var(--f-body); }
 
 /* listen */
-.listen { background: var(--ink-2); }
+.listen { background: linear-gradient(to bottom, var(--ink) 0%, var(--ink-2) 50%, var(--ink) 100%); }
 section.band.listen { border-bottom: 0; }
 section.band.listen .wrap { padding-block: clamp(2rem, 5vw, 3rem); }
 .listen .sec-head { margin-bottom: 1.4rem; justify-content: center; }
@@ -219,7 +219,7 @@ footer .wrap { padding-block: 2.2rem; display: flex; flex-wrap: wrap; gap: 1rem;
     <canvas id="scope" aria-hidden="true"></canvas>
     <div class="wrap">
       <h1 class="logo"><img src="img/logo5.webp" alt="Gedankenmechanic" width="1200" height="354" fetchpriority="high"></h1>
-      <p class="pull tagline">Nothing rehearsed. <em>Everything recorded.</em></p>
+      <p class="pull tagline">not a Track. <em>a Trip</em></p>
     </div>
   </section>
 
@@ -311,7 +311,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
     dpr = Math.min(devicePixelRatio || 1, 2);
     w = c.clientWidth; h = c.clientHeight;
     c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // run the lines underneath the tagline ("Nothing rehearsed. Everything recorded.")
+    // run the lines underneath the tagline ("not a Track. a Trip")
     const cr = c.getBoundingClientRect(), tr = title.getBoundingClientRect();
     const gr = document.querySelector(".tagline").getBoundingClientRect();
     hh = tr.height * 0.95; cy = gr.bottom - cr.top + hh * 0.42;
