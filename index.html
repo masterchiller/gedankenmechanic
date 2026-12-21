@@ -190,7 +190,11 @@ section.band.listen .wrap { padding-block: clamp(2rem, 5vw, 3rem); }
 .contact-lines { margin-top: 1.2rem; display: grid; gap: 0.5rem; font-size: 0.95rem; color: var(--mute); }
 .contact-lines span { color: var(--bone); }
 
-footer .wrap { padding-block: 2.2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; color: var(--mute); font: 400 0.8rem/1.4 var(--f-mono); }
+footer .wrap { padding-block: 2.2rem; display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; color: var(--mute); font: 400 0.8rem/1.4 var(--f-mono); }
+footer .foot-imp { justify-self: center; color: var(--mute); text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+footer .foot-imp:hover, footer .foot-imp:focus-visible { color: var(--bone); border-color: var(--line); }
+footer .foot-icons { justify-self: end; }
+@media (max-width: 620px) { footer .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; } footer .foot-icons { justify-self: center; } }
 .foot-icons { display: flex; gap: 1.1rem; }
 .foot-icons a { color: var(--mute); font-size: 1.15rem; text-decoration: none; transition: color .2s; }
 .foot-icons a:hover { color: var(--brass); }
@@ -265,6 +269,7 @@ footer .wrap { padding-block: 2.2rem; display: flex; flex-wrap: wrap; gap: 1rem;
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Gedankenmechanic</span>
+    <a class="foot-imp" href="impressum.html">Impressum</a>
     <div class="foot-icons">
       <a data-link="soundcloud" href="#" target="_blank" rel="noopener" aria-label="SoundCloud"><i class="fa-brands fa-soundcloud"></i></a>
       <a data-link="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
