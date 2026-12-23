@@ -75,10 +75,10 @@ header .wrap { max-width: none; display: flex; align-items: center; justify-cont
 nav { display: flex; gap: 1.6rem; }
 nav a {
   font: 500 0.78rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.14em;
-  text-decoration: none; color: var(--mute); padding-block: 0.4rem;
+  text-decoration: none; color: var(--bone); padding-block: 0.4rem;
   transition: color .2s;
 }
-nav a:hover { color: var(--bone); }
+nav a:hover { color: #f2b441; }
 
 /* hero */
 .hero { position: relative; }
@@ -319,11 +319,18 @@ document.getElementById("yr").textContent = new Date().getFullYear();
   const title = document.querySelector(".hero h1");
   const css = getComputedStyle(document.documentElement);
   const brass = css.getPropertyValue("--brass").trim(), teal = css.getPropertyValue("--teal").trim();
+  const pal = ["#d6a65c", "#74aea5", "#f2b441", "#e8768a", "#a58bc9", "#8fb36b", "#ef8a3c", "#5fb3ad"];
   const waves = [
-    { col: brass, a: 0.55, amp: 0.10, f: 1.6, sp: 0.35, y: 0.62, lw: 1.6 },
-    { col: teal,  a: 0.45, amp: 0.07, f: 2.7, sp: -0.5, y: 0.68, lw: 1.2 },
-    { col: brass, a: 0.18, amp: 0.16, f: 0.9, sp: 0.2,  y: 0.58, lw: 1 },
-    { col: teal,  a: 0.15, amp: 0.05, f: 5.3, sp: 0.8,  y: 0.74, lw: 1 },
+    { col: pal[0], a: 0.60, amp: 0.10, f: 1.6, sp: 0.35, y: 0.62, lw: 1.7 },
+    { col: pal[1], a: 0.50, amp: 0.07, f: 2.7, sp: -0.5, y: 0.68, lw: 1.3 },
+    { col: pal[2], a: 0.38, amp: 0.13, f: 1.2, sp: 0.28, y: 0.55, lw: 1.3 },
+    { col: pal[3], a: 0.34, amp: 0.09, f: 3.4, sp: -0.62, y: 0.70, lw: 1.1 },
+    { col: pal[4], a: 0.32, amp: 0.15, f: 0.9, sp: 0.2,  y: 0.60, lw: 1.1 },
+    { col: pal[5], a: 0.30, amp: 0.06, f: 4.6, sp: 0.8,  y: 0.74, lw: 1 },
+    { col: pal[6], a: 0.30, amp: 0.12, f: 2.1, sp: -0.4, y: 0.52, lw: 1.1 },
+    { col: pal[7], a: 0.28, amp: 0.05, f: 6.2, sp: 0.95, y: 0.66, lw: 1 },
+    { col: pal[0], a: 0.22, amp: 0.17, f: 0.7, sp: -0.18, y: 0.58, lw: 1 },
+    { col: pal[3], a: 0.20, amp: 0.08, f: 5.1, sp: 0.7, y: 0.76, lw: 1 },
   ];
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2);
@@ -333,16 +340,16 @@ document.getElementById("yr").textContent = new Date().getFullYear();
     const tr = title.getBoundingClientRect(), gr = document.querySelector(".tagline").getBoundingClientRect();
     hh = Math.max(120, tr.height * 0.95);
     docY = gr.bottom + scrollY + hh * 0.42;
-    period = Math.max(440, h * 0.65);
+    period = Math.max(360, h * 0.5);
   }
   function bundle(cy, t, k) {
-    const fade = k === 0 ? 1 : 0.7;
+    const fade = k === 0 ? 1 : 0.8;
     for (const v of waves) {
       ctx.beginPath(); ctx.globalAlpha = v.a * fade; ctx.strokeStyle = v.col; ctx.lineWidth = v.lw;
       for (let x = 0; x <= w; x += 3) {
         const u = x / w, ph = k * 1.9;
         const env = Math.sin(u * Math.PI) * (0.7 + 0.3 * Math.sin(t * 0.3 + u * 4 + ph));
-        const y = cy + (v.y - 0.65) * hh + Math.sin(u * Math.PI * 2 * v.f + t * v.sp + ph) * hh * v.amp * 1.7 * env
+        const y = cy + (v.y - 0.65) * hh + Math.sin(u * Math.PI * 2 * v.f + t * v.sp + ph) * hh * v.amp * 2.1 * env
                 + Math.sin(u * 23 + t * v.sp * 2.2 + ph) * 5 * env;
         x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       }
