@@ -340,10 +340,10 @@ document.getElementById("yr").textContent = new Date().getFullYear();
     // first bundle sits underneath the tagline ("not a Track. a Trip"); the others repeat down the page
     const tr = title.getBoundingClientRect(), gr = document.querySelector(".tagline").getBoundingClientRect();
     hh = Math.max(120, tr.height * 0.95);
-    docY = gr.bottom + scrollY + hh * 0.42;
+    docY = gr.bottom + scrollY + hh * 0.58;
     // second bundle runs in the empty space underneath the contact section, clear of the text
     const ct = document.getElementById("contact"), pb = parseFloat(getComputedStyle(ct.querySelector(".wrap")).paddingBottom) || 150;
-    hh2 = pb * 0.62; docY2 = ct.getBoundingClientRect().bottom + scrollY - pb * 0.5;
+    hh2 = pb * 0.8; docY2 = ct.getBoundingClientRect().bottom + scrollY - pb * 0.5;
   }
   function bundle(cy, t, k, hh) {
     const fade = k === 0 ? 1 : 0.9;
@@ -352,7 +352,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
       for (let x = 0; x <= w; x += 3) {
         const u = x / w, ph = k * 1.9;
         const env = Math.sin(u * Math.PI) * (0.7 + 0.3 * Math.sin(t * 0.3 + u * 4 + ph));
-        const y = cy + (v.y - 0.65) * hh + Math.sin(u * Math.PI * 2 * v.f + t * v.sp + ph) * hh * v.amp * 2.1 * env
+        const y = cy + (v.y - 0.65) * hh + Math.sin(u * Math.PI * 2 * v.f + t * v.sp + ph) * hh * v.amp * 3.1 * env
                 + Math.sin(u * 23 + t * v.sp * 2.2 + ph) * 5 * env;
         x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       }
