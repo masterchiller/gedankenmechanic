@@ -129,6 +129,7 @@ h1 .split:last-child { color: var(--brass); padding-left: clamp(1.5rem, 8vw, 6re
 /* sections */
 section.band { border-bottom: 1px solid var(--line); }
 section.band .wrap { padding-block: clamp(4rem, 10vw, 7rem); }
+#contact .wrap { padding-bottom: clamp(9rem, 20vw, 12.5rem); }
 .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.4rem; }
 .sec-head .tag { font: 500 clamp(0.95rem, 1.8vw, 1.1rem)/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
 h2 { font: 700 clamp(1.9rem, 5vw, 3.2rem)/1.05 var(--f-display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
@@ -315,7 +316,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 (() => {
   const c = document.getElementById("scope"), ctx = c.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let w, h, dpr, docY = 0, hh = 120, period = 600;
+  let w, h, dpr, docY = 0, hh = 120, docY2 = 0, hh2 = 80;
   const title = document.querySelector(".hero h1");
   const css = getComputedStyle(document.documentElement);
   const brass = css.getPropertyValue("--brass").trim(), teal = css.getPropertyValue("--teal").trim();
@@ -340,10 +341,12 @@ document.getElementById("yr").textContent = new Date().getFullYear();
     const tr = title.getBoundingClientRect(), gr = document.querySelector(".tagline").getBoundingClientRect();
     hh = Math.max(120, tr.height * 0.95);
     docY = gr.bottom + scrollY + hh * 0.42;
-    period = Math.max(360, h * 0.5);
+    // second bundle runs in the empty space underneath the contact section, clear of the text
+    const ct = document.getElementById("contact"), pb = parseFloat(getComputedStyle(ct.querySelector(".wrap")).paddingBottom) || 150;
+    hh2 = pb * 0.62; docY2 = ct.getBoundingClientRect().bottom + scrollY - pb * 0.5;
   }
-  function bundle(cy, t, k) {
-    const fade = k === 0 ? 1 : 0.8;
+  function bundle(cy, t, k, hh) {
+    const fade = k === 0 ? 1 : 0.9;
     for (const v of waves) {
       ctx.beginPath(); ctx.globalAlpha = v.a * fade; ctx.strokeStyle = v.col; ctx.lineWidth = v.lw;
       for (let x = 0; x <= w; x += 3) {
@@ -358,11 +361,8 @@ document.getElementById("yr").textContent = new Date().getFullYear();
   }
   function draw(t) {
     ctx.clearRect(0, 0, w, h);
-    const last = Math.ceil((scrollY + h + hh - docY) / period);
-    for (let k = Math.max(0, Math.floor((scrollY - hh - docY) / period)); k <= last; k++) {
-      const cy = docY + k * period - scrollY;
-      if (cy > -hh && cy < h + hh) bundle(cy, t, k);
-    }
+    const list = [[docY - scrollY, hh, 0], [docY2 - scrollY, hh2, 1]];
+    for (const [cy, hx, k] of list) if (cy > -hx * 2 && cy < h + hx * 2) bundle(cy, t, k, hx);
     ctx.globalAlpha = 1;
   }
   const redraw = () => { if (still) draw(2); };
