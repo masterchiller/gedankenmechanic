@@ -68,10 +68,11 @@ header {
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-header .wrap { max-width: none; display: flex; align-items: center; justify-content: flex-start; gap: 1rem; padding-block: 0.9rem; }
+header .wrap { position: relative; max-width: none; display: flex; align-items: center; justify-content: flex-start; gap: 1rem; padding-block: 0.9rem; }
 .mark { font: 700 1rem/1 var(--f-display); letter-spacing: 0.02em; text-decoration: none; }
 .mark { display: block; line-height: 0; }
-.mark img { display: block; height: clamp(38px, 6vw, 52px); width: auto; max-width: 60vw; }
+.mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.mark img { display: block; height: clamp(30px, 4.6vw, 40px); width: auto; }
 nav { display: flex; gap: 1.6rem; }
 nav a {
   font: 500 0.78rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.14em;
@@ -96,7 +97,7 @@ h1 {
   overflow-wrap: anywhere;
 }
 h1.logo { margin: 0.6rem 0 0; line-height: 0; color: transparent; font-size: 1rem; }
-h1.logo img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+h1.logo img { display: block; width: 100%; max-width: 780px; height: auto; margin: 0 auto; }
 h1 .split { display: block; }
 h1 .split:last-child { color: var(--brass); padding-left: clamp(1.5rem, 8vw, 6rem); }
 .lede { max-width: 34ch; font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--bone); margin: 0 0 2.2rem; }
@@ -230,6 +231,7 @@ footer .foot-icons { justify-self: end; }
 <canvas id="scope" aria-hidden="true"></canvas>
 <header>
   <div class="wrap">
+      <a class="mark" href="#top" aria-label="Gedankenmechanic, back to top"><img src="img/logo-g.svg" alt="" width="428" height="448"></a>
     <nav aria-label="Main">
       <a href="#listen">Connect</a>
       <a href="#contact">Contact</a>
@@ -240,7 +242,7 @@ footer .foot-icons { justify-self: end; }
 <main id="top">
   <section class="hero" aria-label="Intro">
     <div class="wrap">
-      <h1 class="logo"><img src="img/logo.svg" alt="Gedankenmechanic" width="468" height="158" fetchpriority="high"></h1>
+      <h1 class="logo"><img src="img/logo.svg" alt="Gedankenmechanic" width="1000" height="111" fetchpriority="high"></h1>
       <p class="pull tagline">not a Track. <em>a Trip</em></p>
     </div>
   </section>
@@ -269,7 +271,7 @@ footer .foot-icons { justify-self: end; }
 
   <section class="band about" aria-label="About">
     <div class="wrap">
-      <p>Cellar-forged 60s haze loops—noise turning into sound as it drifts through a hypnotic, sun-warped kaleidoscope. Jonas Weber folds recorded clatter into pulsing electronics, warm songwriting haunted by just enough shadow to keep the dancefloor swaying: organic, restless, nocturnal, and unmistakably moving electric feet.</p>
+      <p>Cellar-forged 60s guitar synth haze—noise turning into sound, drifting through a hypnotic, sun-warped kaleidoscope. Jonas Weber folds recorded clatter into driving psychedelic electronics, anchored by heavy, unmistakable synths woven with haze-wrapped guitars; warm songwriting haunted by just enough shadow to keep the dancefloor swaying—organic, restless, nocturnal, and irresistibly moving electric feet and mind.</p>
     </div>
   </section>
 
