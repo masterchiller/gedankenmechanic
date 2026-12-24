@@ -7,7 +7,7 @@
 <meta property="og:title" content="Gedankenmechanic - not a Track. a Trip">
 <meta property="og:description" content="not a Track. a Trip">
 <meta property="og:image" content="https://gedankenmechanic.com/img/logo.png">
-<link rel="preload" as="image" href="img/logo.svg" fetchpriority="high">
+<link rel="preload" as="image" href="img/logo.svg?v=2" fetchpriority="high">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <!-- Icons: Font Awesome Free (CC BY 4.0), fontawesome.com. Fonts: Syne, Chicle, Anton, Karla, JetBrains Mono (SIL OFL), self-hosted. -->
@@ -71,7 +71,7 @@ header {
 header .wrap { position: relative; max-width: none; display: flex; align-items: center; justify-content: flex-start; gap: 1rem; padding-block: 0.9rem; }
 .mark { font: 700 1rem/1 var(--f-display); letter-spacing: 0.02em; text-decoration: none; }
 .mark { display: block; line-height: 0; }
-.mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.mark { position: absolute; right: clamp(1rem, 3vw, 1.6rem); top: 50%; transform: translateY(-50%); }
 .mark img { display: block; height: clamp(30px, 4.6vw, 40px); width: auto; }
 nav { display: flex; gap: 1.6rem; }
 nav a {
@@ -231,7 +231,7 @@ footer .foot-icons { justify-self: end; }
 <canvas id="scope" aria-hidden="true"></canvas>
 <header>
   <div class="wrap">
-      <a class="mark" href="#top" aria-label="Gedankenmechanic, back to top"><img src="img/logo-g.svg" alt="" width="143" height="187"></a>
+      <a class="mark" href="#top" aria-label="Gedankenmechanic, back to top"><img src="img/logo-g.svg?v=2" alt="" width="143" height="187"></a>
     <nav aria-label="Main">
       <a href="#listen">Connect</a>
       <a href="#contact">Contact</a>
@@ -242,7 +242,7 @@ footer .foot-icons { justify-self: end; }
 <main id="top">
   <section class="hero" aria-label="Intro">
     <div class="wrap">
-      <h1 class="logo"><img src="img/logo.svg" alt="Gedankenmechanic" width="1000" height="103" fetchpriority="high"></h1>
+      <h1 class="logo"><img src="img/logo.svg?v=2" alt="Gedankenmechanic" width="1000" height="103" fetchpriority="high"></h1>
       <p class="pull tagline">not a Track. <em>a Trip</em></p>
     </div>
   </section>
